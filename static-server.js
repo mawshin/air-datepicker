@@ -1,10 +1,6 @@
-var static = require('node-static'),
+var handler = require('serve-handler'),
     http = require('http');
 
-var file = new static.Server('.');
-
 http.createServer(function (request, response) {
-    request.addListener('end', function () {
-        file.serve(request, response);
-    }).resume();
+    return handler(request, response, { public: '.', cleanUrls: false });
 }).listen(3000);

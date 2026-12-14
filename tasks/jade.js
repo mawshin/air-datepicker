@@ -1,38 +1,42 @@
+// Docs templates (formerly Jade, now Pug - the maintained successor of Jade)
 var gulp = require('gulp'),
     plumber = require('gulp-plumber'),
-    _jade =  require('jade'),
-    jade = require('gulp-jade');
+    pug = require('gulp-pug');
 
-_jade.filters.code = function( block ) {
-    return block
-        .replace( /\&hellip;/g, '…'  )
-        .replace( /&/g, '&amp;'  )
-        .replace( /</g, '&lt;'   )
-        .replace( />/g, '&gt;'   )
-        .replace( /"/g, '&quot;' )
-        .replace( /#/g, '&#35;'  )
-        .replace( /\\/g, '\\\\'  );
+var filters = {
+    code: function (block) {
+        return block
+            .replace( /\&hellip;/g, '…'  )
+            .replace( /&/g, '&amp;'  )
+            .replace( /</g, '&lt;'   )
+            .replace( />/g, '&gt;'   )
+            .replace( /"/g, '&quot;' )
+            .replace( /#/g, '&#35;'  )
+            .replace( /\\/g, '\\\\'  );
+    }
 };
 
 module.exports = {
-    ru: function () {
-        gulp.src('docs/jade/pages/index-ru.jade')
+    ru: function jadeRu() {
+        return gulp.src('docs/pug/pages/index-ru.pug')
             .pipe(plumber())
-            .pipe(jade({
+            .pipe(pug({
+                filters: filters,
                 data: {
                     lang: 'ru'
                 }
             }))
-            .pipe(gulp.dest('docs/'))
+            .pipe(gulp.dest('docs/'));
     },
-    en: function () {
-        gulp.src('docs/jade/pages/index.jade')
+    en: function jadeEn() {
+        return gulp.src('docs/pug/pages/index.pug')
             .pipe(plumber())
-            .pipe(jade({
+            .pipe(pug({
+                filters: filters,
                 data: {
                     lang: 'en'
                 }
             }))
-            .pipe(gulp.dest('docs/'))
+            .pipe(gulp.dest('docs/'));
     }
 };

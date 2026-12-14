@@ -3,9 +3,10 @@ var gulp = require('gulp'),
     uglify = require('gulp-uglify'),
     clone = require('gulp-clone'),
     wrap = require('gulp-wrap'),
-    concat = require('gulp-concat');
+    concat = require('gulp-concat'),
+    merge = require('ordered-read-streams');
 
-module.exports = function () {
+module.exports = function js() {
     var stream = gulp.src([
         'src/js/datepicker.js',
         'src/js/body.js',
@@ -15,12 +16,13 @@ module.exports = function () {
         .pipe(concat('datepicker.js'))
         .pipe(wrap(';(function (window, $, undefined) { <%=contents%> })(window, jQuery);'));
 
-    stream.pipe(clone())
+    var full = stream.pipe(clone())
         .pipe(gulp.dest('dist/js'));
 
-    stream.pipe(clone())
+    var minified = stream.pipe(clone())
         .pipe(uglify())
         .pipe(rename('datepicker.min.js'))
-        .pipe(gulp.dest('dist/js'))
+        .pipe(gulp.dest('dist/js'));
 
+    return merge([full, minified]);
 };

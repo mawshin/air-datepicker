@@ -1,12 +1,8 @@
 var gulp = require('gulp'),
-    rename = require('gulp-rename'),
-    wrap = require('gulp-wrap'),
-    sass = require('gulp-sass'),
-    clone = require('gulp-clone'),
-    concat = require('gulp-concat');
+    wrap = require('gulp-wrap');
 
-module.exports = function () {
-    gulp.src('src/js/i18n/*.js')
+module.exports = function i18n() {
+    return gulp.src('src/js/i18n/*.js')
         .pipe(wrap(';(function ($) { <%=contents%> })(jQuery);'))
-        .pipe(gulp.dest('dist/js/i18n'))
+        .pipe(gulp.dest('dist/js/i18n'));
 };

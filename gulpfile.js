@@ -1,5 +1,4 @@
 var gulp = require('gulp'),
-    watch = require('gulp-watch'),
     livereload = require('gulp-livereload');
 
 gulp.task('css', require('./tasks/css'));
@@ -13,26 +12,22 @@ gulp.task('gzip', require('./tasks/gzip'));
 gulp.task('watch', function () {
     livereload.listen();
 
-    gulp.watch('src/sass/*.scss', ['css']).on('change', function (file) {
-        livereload.changed(file)
+    gulp.watch('src/sass/*.scss', gulp.series('css')).on('change', function (file) {
+        livereload.changed(file);
     });
 
-    gulp.watch('src/js/**/*.js', ['js']).on('change', function (file) {
-        livereload.changed(file)
+    gulp.watch('src/js/**/*.js', gulp.series('js')).on('change', function (file) {
+        livereload.changed(file);
     });
 
-    gulp.watch('docs/sass/*.scss', ['cssPage']).on('change', function (file) {
-        livereload.changed(file)
+    gulp.watch('docs/sass/*.scss', gulp.series('cssPage')).on('change', function (file) {
+        livereload.changed(file);
     });
 
-    gulp.watch('docs/jade/**/*.jade', ['jade-ru', 'jade-en']).on('change', function (file) {
-        livereload.changed(file)
+    gulp.watch('docs/pug/**/*.pug', gulp.parallel('jade-ru', 'jade-en')).on('change', function (file) {
+        livereload.changed(file);
     });
 });
 
-gulp.task('dev', ['css','js','i18n', 'cssPage', 'jade-ru', 'jade-en', 'watch']);
-gulp.task('build', ['css','js','i18n', 'jade-ru', 'jade-en']);
-
-
-
-
+gulp.task('build', gulp.parallel('css', 'js', 'i18n', 'jade-ru', 'jade-en'));
+gulp.task('dev', gulp.series(gulp.parallel('css', 'js', 'i18n', 'cssPage', 'jade-ru', 'jade-en'), 'watch'));
